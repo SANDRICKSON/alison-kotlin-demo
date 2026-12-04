@@ -1,8 +1,10 @@
 package com.example.alisonxmldemo
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
 import com.example.alisonxmldemo.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
@@ -14,6 +16,14 @@ class MainActivity : AppCompatActivity() {
     private var isEqualsClicked: Boolean = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        val sharedPreferences = getSharedPreferences("Dark Theme", MODE_PRIVATE)
+        val isDark = sharedPreferences.getBoolean("switch", false)
+        if (isDark) {
+            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
+        } else {
+            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
+        }
+
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(binding.root)
@@ -43,6 +53,18 @@ class MainActivity : AppCompatActivity() {
         binding.btnAc.setOnClickListener { onAcClicked() }
         binding.btnDel.setOnClickListener { onDelClicked() }
         binding.btnEquals.setOnClickListener { onEqualClicked() }
+
+
+        binding.toolbar.setOnMenuItemClickListener {
+            item->
+            when(item.itemId){
+                R.id.settings_menu->{
+                    val intent = Intent(this@MainActivity, ChangeThemeActivity::class.java)
+                    startActivity(intent)
+                    return@setOnMenuItemClickListener true
+                }else -> return@setOnMenuItemClickListener false
+            }
+        }
     }
 
     fun onNumberClicked(clickedNumber: String) {

@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fitsSystemWindows="true"
-    android:background="@color/white">
+    android:background="@color/background_color">
 
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/appbar"
@@ -22,7 +22,8 @@
             android:layout_height="?attr/actionBarSize"
             android:background="@color/blue_primary"
             app:title="@string/app_name"
-            app:titleTextColor="@color/white" />
+            app:titleTextColor="@color/white"
+            app:menu="@menu/settings_menu"/>
 
     </com.google.android.material.appbar.AppBarLayout>
 
@@ -34,7 +35,7 @@
         android:autoSizeMaxTextSize="40sp"
         android:autoSizeMinTextSize="12sp"
         android:gravity="center_vertical|end"
-        android:textColor="#757575"
+        android:textColor="@color/text_history"
         android:background="@color/background_color"
         android:autoSizeTextType="uniform"
         app:layout_constraintEnd_toEndOf="parent"
