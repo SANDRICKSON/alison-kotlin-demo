@@ -1,113 +1,144 @@
 package com.example.alisonxmldemo
 
-import android.content.SharedPreferences
 import android.os.Bundle
-import android.widget.EditText
 import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.example.alisonxmldemo.databinding.ActivityMainBinding
-import org.json.JSONArray
 
 class MainActivity : AppCompatActivity() {
     private val binding by lazy { ActivityMainBinding.inflate(layoutInflater) }
-    private val todoList = ArrayList<String>()
-    private lateinit var adapter: TodoAdapter
-    private lateinit var sharedPreferences: SharedPreferences
+
+    var number: String? = null
+    private var firstNumber: Double = 0.0
+    private var operator: String? = null
+    private var isEqualsClicked: Boolean = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(binding.root)
 
-        sharedPreferences = getSharedPreferences("TodoData", MODE_PRIVATE)
+        // Number buttons
+        binding.btn0.setOnClickListener { onNumberClicked("0") }
+        binding.btn1.setOnClickListener { onNumberClicked("1") }
+        binding.btn2.setOnClickListener { onNumberClicked("2") }
+        binding.btn3.setOnClickListener { onNumberClicked("3") }
+        binding.btn4.setOnClickListener { onNumberClicked("4") }
+        binding.btn5.setOnClickListener { onNumberClicked("5") }
+        binding.btn6.setOnClickListener { onNumberClicked("6") }
+        binding.btn7.setOnClickListener { onNumberClicked("7") }
+        binding.btn8.setOnClickListener { onNumberClicked("8") }
+        binding.btn9.setOnClickListener { onNumberClicked("9") }
+        binding.btn00.setOnClickListener { onNumberClicked("00") }
+        binding.btnDot.setOnClickListener { onDotClicked() }
 
-        adapter = TodoAdapter(
-            todoList = todoList,
-            onEditClick = { position -> showEditDialog(position) },
-            onDeleteClick = { position -> showDeleteDialog(position) }
-        )
-        binding.recyclerView.adapter = adapter
+        // Operator buttons
+        binding.btnPlus.setOnClickListener { onOperatorClicked("+") }
+        binding.btnMinus.setOnClickListener { onOperatorClicked("-") }
+        binding.btnMultiply.setOnClickListener { onOperatorClicked("×") }
+        binding.btnDivide.setOnClickListener { onOperatorClicked("÷") }
+        binding.btnPercent.setOnClickListener { onOperatorClicked("%") }
 
-        // 1. READ / LOAD
-        retrieveData()
+        // Action buttons
+        binding.btnAc.setOnClickListener { onAcClicked() }
+        binding.btnDel.setOnClickListener { onDelClicked() }
+        binding.btnEquals.setOnClickListener { onEqualClicked() }
+    }
 
-        // 2. CREATE / ADD
-        binding.button.setOnClickListener {
-            val taskText = binding.editTextText.text.toString().trim()
-            if (taskText.isNotEmpty()) {
-                todoList.add(taskText)
-                adapter.notifyItemInserted(todoList.size - 1)
-                binding.editTextText.text?.clear()
-                saveData()
+    fun onNumberClicked(clickedNumber: String) {
+        if (number == null || isEqualsClicked) {
+            number = clickedNumber
+            isEqualsClicked = false
+        } else {
+            if (number == "0" && clickedNumber != ".") {
+                number = clickedNumber
+            } else {
+                number += clickedNumber
+            }
+        }
+        binding.textViewResult.text = number
+    }
+
+    private fun onDotClicked() {
+        if (number == null || isEqualsClicked) {
+            number = "0."
+            isEqualsClicked = false
+        } else if (!number!!.contains(".")) {
+            number += "."
+        }
+        binding.textViewResult.text = number
+    }
+
+    private fun onOperatorClicked(clickedOperator: String) {
+        val currentVal = binding.textViewResult.text.toString().toDoubleOrNull() ?: 0.0
+
+        if (operator != null && number != null) {
+            onEqualClicked()
+            firstNumber = binding.textViewResult.text.toString().toDoubleOrNull() ?: 0.0
+        } else {
+            firstNumber = currentVal
+        }
+
+        operator = clickedOperator
+        binding.textViewHistory.text = "${formatNumber(firstNumber)} $operator"
+        number = null
+    }
+
+    private fun onEqualClicked() {
+        val currentNumStr = number ?: binding.textViewResult.text.toString()
+        val secondNum = currentNumStr.toDoubleOrNull() ?: return
+        val currentOperator = operator ?: return
+
+        val result = when (currentOperator) {
+            "+" -> firstNumber + secondNum
+            "-" -> firstNumber - secondNum
+            "×" -> firstNumber * secondNum
+            "÷" -> if (secondNum != 0.0) firstNumber / secondNum else Double.NaN
+            "%" -> firstNumber * (secondNum / 100.0)
+            else -> 0.0
+        }
+
+        binding.textViewHistory.text = "${formatNumber(firstNumber)} $currentOperator ${formatNumber(secondNum)} ="
+
+        if (result.isNaN()) {
+            binding.textViewResult.text = "Error"
+            number = null
+        } else {
+            val resultStr = formatNumber(result)
+            binding.textViewResult.text = resultStr
+            number = resultStr
+        }
+
+        operator = null
+        isEqualsClicked = true
+    }
+
+    private fun onAcClicked() {
+        number = null
+        firstNumber = 0.0
+        operator = null
+        isEqualsClicked = false
+        binding.textViewHistory.text = ""
+        binding.textViewResult.text = "0"
+    }
+
+    private fun onDelClicked() {
+        if (number != null && number!!.isNotEmpty()) {
+            number = number!!.dropLast(1)
+            if (number.isNullOrEmpty()) {
+                number = null
+                binding.textViewResult.text = "0"
+            } else {
+                binding.textViewResult.text = number
             }
         }
     }
 
-    // EDIT DIALOG
-    private fun showEditDialog(position: Int) {
-        val editText = EditText(this).apply {
-            setText(todoList[position])
-            setSelection(text.length)
+    private fun formatNumber(value: Double): String {
+        return if (value % 1.0 == 0.0) {
+            value.toLong().toString()
+        } else {
+            value.toString()
         }
-
-        AlertDialog.Builder(this)
-            .setTitle(R.string.edit_todo)
-            .setView(editText)
-            .setPositiveButton(R.string.update) { dialog, _ ->
-                val newText = editText.text.toString().trim()
-                if (newText.isNotEmpty()) {
-                    todoList[position] = newText
-                    adapter.notifyItemChanged(position)
-                    saveData()
-                }
-                dialog.dismiss()
-            }
-            .setNegativeButton(R.string.cancel) { dialog, _ ->
-                dialog.dismiss()
-            }
-            .show()
-    }
-
-    // DELETE DIALOG
-    private fun showDeleteDialog(position: Int) {
-        AlertDialog.Builder(this)
-            .setTitle(R.string.delete_todo)
-            .setMessage(R.string.delete_confirm)
-            .setPositiveButton(R.string.yes) { dialog, _ ->
-                todoList.removeAt(position)
-                adapter.notifyItemRemoved(position)
-                adapter.notifyItemRangeChanged(position, todoList.size - position)
-                saveData()
-                dialog.dismiss()
-            }
-            .setNegativeButton(R.string.no) { dialog, _ ->
-                dialog.dismiss()
-            }
-            .show()
-    }
-
-    // SAVE DATA
-    fun saveData() {
-        val jsonArray = JSONArray()
-        for (item in todoList) {
-            jsonArray.put(item)
-        }
-        sharedPreferences.edit()
-            .putString("todo_items", jsonArray.toString())
-            .apply()
-    }
-
-    // RETRIEVE DATA
-    fun retrieveData() {
-        todoList.clear()
-        val jsonString = sharedPreferences.getString("todo_items", null)
-        if (!jsonString.isNullOrEmpty()) {
-            val jsonArray = JSONArray(jsonString)
-            for (i in 0 until jsonArray.length()) {
-                todoList.add(jsonArray.getString(i))
-            }
-        }
-        adapter.notifyDataSetChanged()
     }
 }

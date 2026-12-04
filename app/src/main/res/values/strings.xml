@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Alison XML Demo</string>
+    <string name="app_name">Calculator</string>
     <string name="add_todo">Add Todo</string>
     <string name="add">Add</string>
     <string name="update">Update</string>

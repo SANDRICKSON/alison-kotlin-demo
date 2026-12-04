@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">ჩემი აპლიკაცია</string>
+    <string name="app_name">კალკულატორი</string>
     <string name="add_todo">დაამატე დავალება</string>
     <string name="add">დამატება</string>
     <string name="update">განახლება</string>
