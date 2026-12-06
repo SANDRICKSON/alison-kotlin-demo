@@ -3,10 +3,19 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="blue_primary">#1976D2</color>
-    <color name="background_color">#FFFFFF</color>
+    <color name="background_color">#F8F9FA</color>
+    <color name="card_background">#FFFFFF</color>
     <color name="text_color">#FF000000</color>
+    <color name="text_secondary">#757575</color>
     <color name="text_history">#757575</color>
     <color name="orange">#FF9800</color>
     <color name="switch_thumb">#FF3700B3</color>
     <color name="switch_track">#FFBB86FC</color>
+
+    <color name="color_correct">#4CAF50</color>
+    <color name="color_wrong">#F44336</color>
+    <color name="color_selected">#2196F3</color>
+    <color name="option_bg">#EDF2F7</color>
+    <color name="option_stroke">#CBD5E0</color>
+    <color name="splash_bg">#1976D2</color>
 </resources>
