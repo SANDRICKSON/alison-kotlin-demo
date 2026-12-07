@@ -1,13 +1,10 @@
 package com.example.alisonxmldemo
 
 import android.app.Application
-import com.example.alisonxmldemo.repository.NoteRepository
-import com.example.alisonxmldemo.room.NoteDatabase
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.SupervisorJob
+import com.example.alisonxmldemo.repository.MyImagesRepository
+import com.example.alisonxmldemo.room.MyImagesDatabase
 
 class NoteApplication : Application() {
-    val applicationScope = CoroutineScope(SupervisorJob())
-    val database by lazy { NoteDatabase.getDatabase(this, applicationScope) }
-    val repository by lazy { NoteRepository(database.getNoteDao()) }
+    val database by lazy { MyImagesDatabase.getDatabase(this) }
+    val repository by lazy { MyImagesRepository(database.myImagesDao()) }
 }

@@ -1,4 +1,3 @@
-
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.ksp)
@@ -71,4 +70,16 @@ dependencies {
 
     // (არასავალდებულო) ტესტირებისთვის
     testImplementation("androidx.room:room-testing:$roomVersion")
+
+
+    val lifecycle_version = "2.11.1"
+
+    // Core ViewModel with Kotlin extensions (viewModelScope)
+    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:$lifecycle_version")
+
+    // ViewModel utilities for Jetpack Compose (Optional - if using Compose)
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0")
+
+    // SavedState module for ViewModel (Optional - for surviving process death)
+    implementation("androidx.lifecycle:lifecycle-viewmodel-savedstate:$lifecycle_version")
 }

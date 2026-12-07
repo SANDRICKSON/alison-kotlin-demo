@@ -7,12 +7,12 @@ import android.widget.TextView
 import androidx.cardview.widget.CardView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.alisonxmldemo.R
-import com.example.alisonxmldemo.model.Note
+import com.example.alisonxmldemo.model.MyImages
 
 class NoteAdapter : RecyclerView.Adapter<NoteAdapter.NoteViewHolder>() {
 
-    private var notes: List<Note> = ArrayList()
-    var onItemClickListener: ((Note) -> Unit)? = null
+    private var notes: List<MyImages> = ArrayList()
+    var onItemClickListener: ((MyImages) -> Unit)? = null
 
     override fun onCreateViewHolder(
         parent: ViewGroup,
@@ -26,7 +26,7 @@ class NoteAdapter : RecyclerView.Adapter<NoteAdapter.NoteViewHolder>() {
         holder: NoteViewHolder,
         position: Int
     ) {
-        val currentNote: Note = notes[position]
+        val currentNote: MyImages = notes[position]
         holder.textViewTitle.text = currentNote.title
         holder.textViewDescription.text = currentNote.description
 
@@ -35,12 +35,12 @@ class NoteAdapter : RecyclerView.Adapter<NoteAdapter.NoteViewHolder>() {
         }
     }
 
-    fun setNotes(myNotes: List<Note>) {
+    fun setNotes(myNotes: List<MyImages>) {
         this.notes = myNotes
         notifyDataSetChanged()
     }
 
-    fun getNoteAt(position: Int): Note {
+    fun getNoteAt(position: Int): MyImages {
         return notes[position]
     }
 
