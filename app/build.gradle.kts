@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.ksp)
+    alias(libs.plugins.google.gms.google.services)
 }
 
 android {
@@ -48,6 +49,7 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.gridlayout)
     implementation(libs.androidx.recyclerview)
+    implementation(libs.firebase.database)
     implementation(libs.material)
     implementation(libs.play.services.ads)
 
