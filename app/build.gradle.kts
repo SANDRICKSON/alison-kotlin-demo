@@ -1,6 +1,7 @@
 
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.ksp)
 }
 
 android {
@@ -36,6 +37,10 @@ android {
     }
 }
 
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
+}
+
 dependencies {
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.appcompat)
@@ -52,4 +57,18 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
 
     implementation("de.hdodenhof:circleimageview:3.1.0")
+
+    val roomVersion = "2.8.5" // გამოიყენეთ უახლესი სტაბილური ვერსია
+
+    // Room-ის ძირითადი ბიბლიოთეკა
+    implementation("androidx.room:room-runtime:$roomVersion")
+
+    // Kotlin-ის მხარდაჭერა და Coroutines (suspend ფუნქციებისთვის)
+    implementation("androidx.room:room-ktx:$roomVersion")
+
+    // ანოტაციების პროცესორი (KSP) კომპილაციის დროისთვის
+    ksp("androidx.room:room-compiler:$roomVersion")
+
+    // (არასავალდებულო) ტესტირებისთვის
+    testImplementation("androidx.room:room-testing:$roomVersion")
 }

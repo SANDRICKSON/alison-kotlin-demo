@@ -29,4 +29,5 @@ androidx-gridlayout = { group = "androidx.gridlayout", name = "gridlayout", vers
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
+ksp = { id = "com.google.devtools.ksp", version = "2.1.0-1.0.29" }
 
