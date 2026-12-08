@@ -27,6 +27,10 @@ android {
         }
     }
 
+    packagingOptions {
+        resources.excludes.add("META-INF/DEPENDENCIES")
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
@@ -53,6 +57,7 @@ dependencies {
     implementation(libs.androidx.recyclerview)
     implementation(libs.firebase.auth)
     implementation(libs.firebase.database)
+    implementation(libs.firebase.messaging)
     implementation(libs.googleid)
     implementation(libs.material)
     implementation(libs.play.services.ads)

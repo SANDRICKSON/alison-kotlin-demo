@@ -21,7 +21,8 @@
         <!-- Sample AdMob App ID for testing -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713" />
+            android:value="ca-app-pub-3940256099942544~3347511713"
+            tools:replace="android:value" />
 
         <activity
             android:name=".LoginActivity"
@@ -57,6 +58,18 @@
             android:name=".PhoneAuthActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <service
+            android:name=".MyFirebaseService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/ic_notifications"/>
     </application>
 
 </manifest>
