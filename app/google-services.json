@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "838711003487",
+    "firebase_url": "https://alison-learning-project-73f78-default-rtdb.europe-west1.firebasedatabase.app",
+    "project_id": "alison-learning-project-73f78",
+    "storage_bucket": "alison-learning-project-73f78.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:838711003487:android:2ee2daa14f274358920eea",
+        "android_client_info": {
+          "package_name": "com.example.alisonxmldemo"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyATFH7x5Yg4P0AaIN3k33e0F4eTGTc6L2o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
