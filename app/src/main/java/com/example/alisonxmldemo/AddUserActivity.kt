@@ -36,7 +36,7 @@ class AddUserActivity : AppCompatActivity() {
     fun addUserToDatabase(){
         val name: String = binding.editName.text.toString()
         val email: String = binding.editEmail.text.toString()
-        val age:Int = binding.editAge.text.toString().toInt()
+        val age: Int = binding.editAge.text.toString().toIntOrNull() ?: 0
 
         val id : String = myReference.push().key.toString()
 
