@@ -93,4 +93,10 @@ dependencies {
 
     // SavedState module for ViewModel (Optional - for surviving process death)
     implementation("androidx.lifecycle:lifecycle-viewmodel-savedstate:$lifecycle_version")
+
+
+    // Retrofit
+    implementation("com.squareup.retrofit2:retrofit:2.11.0")
+    // GSON Converter (JSON-ის ობიექტებად დასაპარსად)
+    implementation("com.squareup.retrofit2:converter-gson:2.11.0")
 }
