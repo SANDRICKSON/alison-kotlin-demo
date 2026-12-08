@@ -1,15 +1,10 @@
 package com.example.alisonxmldemo
 
+import android.content.Intent
 import android.os.Bundle
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.alisonxmldemo.databinding.ActivityMainBinding
-import retrofit2.Call
-import retrofit2.Callback
-import retrofit2.Response
-import retrofit2.Retrofit
-import retrofit2.converter.gson.GsonConverterFactory
+import com.google.firebase.auth.FirebaseAuth
 
 class MainActivity : AppCompatActivity() {
 
@@ -17,48 +12,30 @@ class MainActivity : AppCompatActivity() {
         ActivityMainBinding.inflate(layoutInflater)
     }
 
-    private val baseUrl = "https://jsonplaceholder.typicode.com"
+    private val auth: FirebaseAuth by lazy {
+        FirebaseAuth.getInstance()
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
         setSupportActionBar(binding.toolbar)
-        supportActionBar?.title = "Posts"
 
-        showPosts()
-    }
+        // Check if user is already logged in
+        if (auth.currentUser != null) {
+            val intent = Intent(this, ProfileActivity::class.java)
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+            startActivity(intent)
+            finish()
+            return
+        }
 
-    fun showPosts() {
-        val retrofit = Retrofit.Builder()
-            .baseUrl(baseUrl)
-            .addConverterFactory(GsonConverterFactory.create())
-            .build()
+        binding.goToLoginButton.setOnClickListener {
+            startActivity(Intent(this, LoginActivity::class.java))
+        }
 
-        val retrofitApi: RetrofitAPI = retrofit.create(RetrofitAPI::class.java)
-
-        val call: Call<List<Posts>> = retrofitApi.getAllPosts()
-
-        call.enqueue(object : Callback<List<Posts>> {
-            override fun onResponse(
-                call: Call<List<Posts>>,
-                response: Response<List<Posts>>
-            ) {
-                if (response.isSuccessful && response.body() != null) {
-                    val postsList = response.body()!!
-                    val postsAdapter = PostsAdapter(this@MainActivity, postsList)
-                    binding.recyclerView.layoutManager = LinearLayoutManager(this@MainActivity)
-                    binding.recyclerView.adapter = postsAdapter
-                } else {
-                    Toast.makeText(applicationContext, "Failed to load posts", Toast.LENGTH_SHORT).show()
-                }
-            }
-
-            override fun onFailure(
-                call: Call<List<Posts>>,
-                t: Throwable
-            ) {
-                Toast.makeText(applicationContext, t.localizedMessage, Toast.LENGTH_LONG).show()
-            }
-        })
+        binding.goToSignUpButton.setOnClickListener {
+            startActivity(Intent(this, SignUpActivity::class.java))
+        }
     }
 }

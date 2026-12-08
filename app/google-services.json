@@ -13,7 +13,20 @@
           "package_name": "com.example.alisonxmldemo"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "838711003487-848qi6q9knph1jkk9k1un1i0hb7sofqu.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.alisonxmldemo",
+            "certificate_hash": "b1563b3cefc93020974be6d02836bfceb0fb6d16"
+          }
+        },
+        {
+          "client_id": "838711003487-cvvcv2s8fo5ls4ueepd3o98cn0sumhc0.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyATFH7x5Yg4P0AaIN3k33e0F4eTGTc6L2o"
@@ -21,7 +34,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "838711003487-cvvcv2s8fo5ls4ueepd3o98cn0sumhc0.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }
