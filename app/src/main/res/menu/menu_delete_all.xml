@@ -7,4 +7,9 @@
         android:icon="@drawable/icon_delete"
         android:title="Delete All"
         app:showAsAction="always|withText" />
+
+    <item
+        android:id="@+id/signOut"
+        android:title="Sign Out"
+        app:showAsAction="never" />
 </menu>

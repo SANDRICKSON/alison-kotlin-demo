@@ -47,9 +47,13 @@ dependencies {
     implementation(libs.androidx.cardview)
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.credentials)
+    implementation(libs.androidx.credentials.play.services.auth)
     implementation(libs.androidx.gridlayout)
     implementation(libs.androidx.recyclerview)
+    implementation(libs.firebase.auth)
     implementation(libs.firebase.database)
+    implementation(libs.googleid)
     implementation(libs.material)
     implementation(libs.play.services.ads)
 
